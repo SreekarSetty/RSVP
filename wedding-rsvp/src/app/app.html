@@ -90,7 +90,7 @@
 
           <div class="dress-code">
             <p class="dress-code-title">Dress Code</p>
-            <p class="dress-code-detail"> Yellow</p>
+            <p class="dress-code-detail">Yellow</p>
           </div>
 
           <p class="event-address">
@@ -236,22 +236,27 @@
     </div>
   </section>
 
-  <!-- OUR STORY IMAGE GALLERY -->
+  <!-- OUR STORY - RESPONSIVE IMAGE -->
   <section class="our-story-section" id="our-story">
     <div class="image-container">
-      <img
-        src="/images/OurStoryTogether2.jpeg"
-        alt="Our Story"
-        class="responsive-image"
-      />
 
-      <!--
-      <img
-        src="/images/FirstDate.jpeg"
-        alt="First Date"
-        class="responsive-image"
-      />
-      -->
+      <picture>
+
+        <!-- Mobile image -->
+        <source
+          media="(max-width: 768px)"
+          srcset="/images/OurStoryMobile.jpeg"
+        />
+
+        <!-- Desktop image -->
+        <img
+          src="/images/OurStoryTogether2.jpeg"
+          alt="Our Story"
+          class="responsive-image"
+        />
+
+      </picture>
+
     </div>
   </section>
 

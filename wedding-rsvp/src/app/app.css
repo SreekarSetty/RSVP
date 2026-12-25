@@ -515,7 +515,7 @@ section {
 }
 
 /* =========================================
-   OUR STORY SECTION - UPDATED
+   OUR STORY SECTION - DESKTOP
 ========================================= */
 
 .our-story-section {
@@ -538,13 +538,25 @@ section {
 
   width: 100%;
   max-width: 1200px;
+  min-width: 0;
   height: auto;
 
   margin: 0 auto;
   padding: 0;
 
-  overflow: visible;
+  overflow: hidden;
   box-sizing: border-box;
+}
+
+.our-story-section picture {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  margin: 0;
+  padding: 0;
 }
 
 .our-story-section .responsive-image {
@@ -552,8 +564,11 @@ section {
 
   width: 100%;
   max-width: 100%;
+  min-width: 0;
+
   height: auto;
   max-height: none;
+  min-height: 0;
 
   object-fit: contain;
   object-position: center;
@@ -564,9 +579,11 @@ section {
   border: none;
   border-radius: 12px;
 
-  box-shadow: 0 8px 25px rgba(75, 43, 27, 0.12);
-
   box-sizing: border-box;
+}
+
+.our-story-section::after {
+  content: none;
 }
 
 /* =========================================
@@ -907,7 +924,7 @@ section {
    TABLET RESPONSIVENESS
 ========================================= */
 
-@media screen and (max-width: 900px) {
+@media (max-width: 900px) {
 
   .header-inner {
     padding: 12px 18px;
@@ -948,9 +965,92 @@ section {
     font-size: clamp(40px, 6vw, 58px);
     line-height: 1.15;
   }
+}
+
+/* =========================================
+   OUR STORY - MOBILE RESPONSIVENESS
+
+   No horizontal scrolling
+   No cropping
+   No stretching
+   Full-width portrait image
+========================================= */
+
+@media screen and (max-width: 768px) {
 
   .our-story-section {
-    padding: 30px 15px;
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+
+    padding: 15px 0;
+    margin: 0;
+
+    background: #fffaf1;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .our-story-section .image-container {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .our-story-section picture {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .our-story-section .responsive-image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    max-height: none;
+    min-height: 0;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    transform: none;
+    box-sizing: border-box;
+  }
+
+  .our-story-section::after {
+    content: none;
+    display: none;
   }
 }
 
@@ -958,7 +1058,7 @@ section {
    MOBILE RESPONSIVENESS
 ========================================= */
 
-@media screen and (max-width: 700px) {
+@media (max-width: 700px) {
 
   /* Header */
 
@@ -1264,10 +1364,64 @@ section {
 }
 
 /* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  .our-story-section {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    padding: 10px 0;
+    margin: 0;
+
+    overflow: hidden;
+  }
+
+  .our-story-section .image-container {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+  }
+
+  .our-story-section picture {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .our-story-section .responsive-image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0;
+    padding: 0;
+
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* =========================================
    EXTRA SMALL MOBILE SCREENS
 ========================================= */
 
-@media screen and (max-width: 380px) {
+@media (max-width: 380px) {
 
   .brand {
     font-size: 19px;
@@ -1318,151 +1472,6 @@ section {
 
   .dress-code {
     padding: 13px 10px;
-  }
-}
-
-/* =========================================
-   OUR STORY - MOBILE IMAGE ENLARGEMENT
-   Prevent image shrinking on mobile.
-   Enable horizontal scrolling.
-========================================= */
-
-@media screen and (max-width: 768px) {
-
-  .our-story-section {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    min-height: 0;
-
-    padding: 20px 0;
-    margin: 0;
-
-    background: #fffaf1;
-    overflow: hidden;
-
-    box-sizing: border-box;
-  }
-
-  .our-story-section .image-container {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    height: auto;
-
-    padding: 0;
-    margin: 0;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-
-    scrollbar-width: thin;
-    scrollbar-color: #c29a58 #fffaf1;
-
-    box-sizing: border-box;
-  }
-
-  .our-story-section .responsive-image {
-    display: block;
-
-    /* Increase image size on mobile */
-    width: 180%;
-    min-width: 180%;
-    max-width: none;
-
-    height: auto;
-    min-height: 0;
-    max-height: none;
-
-    /* Prevent image shrinking */
-    flex-shrink: 0;
-
-    /* Maintain original image proportions */
-    object-fit: contain;
-    object-position: left center;
-
-    margin: 0;
-    padding: 0;
-
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-
-    box-sizing: border-box;
-  }
-
-  /* Horizontal scrollbar styling */
-
-  .our-story-section .image-container::-webkit-scrollbar {
-    height: 5px;
-  }
-
-  .our-story-section .image-container::-webkit-scrollbar-track {
-    background: #fffaf1;
-  }
-
-  .our-story-section .image-container::-webkit-scrollbar-thumb {
-    background: #c29a58;
-    border-radius: 10px;
-  }
-
-  /* Swipe instruction */
-
-  .our-story-section::after {
-    content: 'Swipe left or right to explore our story';
-
-    display: block;
-
-    width: 100%;
-    padding: 12px 10px 0;
-
-    text-align: center;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.5px;
-
-    color: var(--wine);
-  }
-}
-
-/* =========================================
-   OUR STORY - SMALL MOBILE DEVICES
-========================================= */
-
-@media screen and (max-width: 480px) {
-
-  .our-story-section {
-    padding: 15px 0;
-  }
-
-  .our-story-section .image-container {
-    width: 100%;
-    max-width: 100%;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-
-  .our-story-section .responsive-image {
-    width: 180%;
-    min-width: 180%;
-    max-width: none;
-
-    height: auto;
-    max-height: none;
-
-    flex-shrink: 0;
-    object-fit: contain;
-
-    margin: 0;
-    padding: 0;
   }
 }
 
